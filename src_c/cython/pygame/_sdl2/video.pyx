@@ -225,10 +225,16 @@ cdef class Window:
 
     @classmethod
     def from_display_module(cls):
-        cdef Window self = cls.__new__(cls)
+        cdef Window self
         cdef SDL_Window* window = pg_GetDefaultWindow()
+        cdef void* existing
         if not window:
             raise error()
+        # reuse the Window already attached to the display window, if any
+        existing = SDL_GetWindowData(window, "pg_window")
+        if existing:
+            return <object>existing
+        self = cls.__new__(cls)
         self._win=window
         self._is_borrowed=1
         SDL_SetWindowData(window, "pg_window", <PyObject*>self)
@@ -538,6 +544,10 @@ cdef class Window:
 
     def __dealloc__(self):
         if self._is_borrowed:
+            # the SDL window outlives this object: don't leave event.window
+            # (filled from "pg_window") pointing at freed memory
+            if self._win and SDL_GetWindowData(self._win, "pg_window") == <void*>self:
+                SDL_SetWindowData(self._win, "pg_window", NULL)
             return
         self.destroy()
 
