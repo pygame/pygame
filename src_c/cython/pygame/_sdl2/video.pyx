@@ -545,8 +545,10 @@ cdef class Window:
     def __dealloc__(self):
         if self._is_borrowed:
             # the SDL window outlives this object: don't leave event.window
-            # (filled from "pg_window") pointing at freed memory
-            if self._win and SDL_GetWindowData(self._win, "pg_window") == <void*>self:
+            # (filled from "pg_window") pointing at freed memory. Only touch
+            # it while it is still the display window (it may be destroyed).
+            if (self._win and self._win == pg_GetDefaultWindow() and
+                    SDL_GetWindowData(self._win, "pg_window") == <void*>self):
                 SDL_SetWindowData(self._win, "pg_window", NULL)
             return
         self.destroy()
