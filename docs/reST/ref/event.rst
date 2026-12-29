@@ -505,9 +505,14 @@ On Android, the following events can be generated
    | :sl:`make custom user event type`
    | :sg:`custom_type() -> int`
 
-   Reserves a ``pygame.USEREVENT`` for a custom use.
+   Reserves a new event type and returns its integer ID. Each call reserves
+   a different ID. Save the ID to create multiple events of the same type::
 
-   If too many events are made a :exc:`pygame.error` is raised.
+      my_type = pygame.event.custom_type()
+      first = pygame.event.Event(my_type)
+      second = pygame.event.Event(my_type)
+
+   Raises :exc:`pygame.error` if no more custom event types are available.
 
    .. versionadded:: 2.0.0.dev3
 
