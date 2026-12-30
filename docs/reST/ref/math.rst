@@ -409,7 +409,7 @@ Multiple coordinates can be set using slices or swizzling
       | :sg:`as_polar() -> (r, phi)`
 
       Returns a tuple ``(r, phi)`` where r is the radial distance, and phi 
-      is the azimuthal angle.
+      is the azimuthal angle in degrees.
 
       .. ## Vector2.as_polar ##
 
@@ -421,7 +421,7 @@ Multiple coordinates can be set using slices or swizzling
 
       If used from the class creates a Vector2(x,y), else sets x and y.
       The values of x and y are defined from a tuple ``(r, phi)`` where r
-      is the radial distance, and phi is the azimuthal angle.
+      is the radial distance, and phi is the azimuthal angle in degrees.
 
       .. ## Vector2.from_polar ##
 
