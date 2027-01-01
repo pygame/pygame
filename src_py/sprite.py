@@ -1436,6 +1436,11 @@ class GroupSingle(AbstractGroup):
         return self.__sprite
 
     def _set_sprite(self, sprite):
+        if sprite is None:
+            if self.__sprite is not None:
+                self.__sprite.remove_internal(self)
+                self.remove_internal(self.__sprite)
+            return None
         self.add_internal(sprite)
         sprite.add_internal(self)
         return sprite

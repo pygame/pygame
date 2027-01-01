@@ -1405,6 +1405,22 @@ class SingleGroupBugsTest(unittest.TestCase):
 
         self.assertIsNone(r())
 
+    def test_groupsingle_sprite_setter_none(self):
+        # Assigning None empties the group, mirroring GroupSingle(None)
+        # and the documented "can be None when the Group is empty".
+        s = sprite.Sprite()
+        g = sprite.GroupSingle(s)
+
+        g.sprite = None
+
+        self.assertIsNone(g.sprite)
+        self.assertEqual(len(g), 0)
+        self.assertNotIn(g, s.groups())
+
+        # Assigning None to an already empty group is a no-op.
+        g.sprite = None
+        self.assertIsNone(g.sprite)
+
 
 ################################################################################
 
