@@ -773,6 +773,11 @@ Sprites are not thread safe. So lock them yourself if using threads.
    \*collide functions. Sprites must have a "rect" and an optional "radius"
    attribute.
 
+   If a sprite has no ``radius``, this function calculates half the diagonal
+   of its rect and stores it as ``sprite.radius``. Later checks reuse that
+   value even if the rect changes size. After resizing, set a new radius or
+   use ``del sprite.radius`` to have the next check calculate it again.
+
    .. versionadded:: 1.8.1
 
    .. ## pygame.sprite.collide_circle ##
@@ -801,6 +806,10 @@ Sprites are not thread safe. So lock them yourself if using threads.
    attribute.
 
    .. versionadded:: 1.8.1
+
+   Like :func:`collide_circle`, this callback stores the calculated radius
+   on the sprite. The ratio applies only to the collision check and leaves
+   the stored radius unscaled.
 
    .. ## pygame.sprite.collide_circle_ratio ##
 
